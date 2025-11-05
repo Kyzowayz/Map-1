@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Navigation & Safety Map</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Theme Toggle -->
+    <button class="toggle-theme" id="themeToggle" aria-label="Toggle theme">
+      🌙
+    </button>
+
+    <!-- Controls -->
+    <section id="controls">
+      <div id="location-dest">
+        <div>
+          <label for="start">Start Location:</label>
+          <div class="input-group">
+            <input
+              type="text"
+              id="start"
+              placeholder="City or Current Location"
+            />
+            <button class="btn-warning" id="btnSetStart">Set Current</button>
+          </div>
+        </div>
+        <div>
+          <label for="end">Destination:</label>
+          <div class="input-group">
+            <input type="text" id="end" placeholder="Destination" />
+            <button class="btn-success" id="btnClearEnd">Clear</button>
+          </div>
+        </div>
+        <div>
+          <label> </label>
+          <button id="btnGetRoute">Get Route</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search any location (e.g., Tokyo)"
+        />
+        <button id="btnSearch">Search</button>
+      </div>
+
+      <div id="explore-tab">
+        <h4>Nearby Discoveries</h4>
+        <ul id="placesList"></ul>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <!-- Info Panel -->
+    <footer id="info-panel">
+      <div class="info-item">
+        <h4>Current Speed</h4>
+        <span id="speed">0 km/h</span>
+      </div>
+      <div class="info-item">
+        <h4>Speed Limit</h4>
+        <span id="speedLimit">--</span>
+      </div>
+      <div class="info-item">
+        <div id="speedAlert" class="speed-alert"></div>
+      </div>
+      <div class="info-item">
+        <h4>History Retention</h4>
+        <select id="retentionPeriod">
+          <option value="3">3 Months</option>
+          <option value="18">18 Months</option>
+          <option value="36">36 Months</option>
+        </select>
+      </div>
+    </footer>
+
+    <!-- Route Info -->
+    <aside id="routeInfo" class="route-info"></aside>
+
+    <!-- Notifications -->
+    <div id="notifications"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+    <!-- App Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
